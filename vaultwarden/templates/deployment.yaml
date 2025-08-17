@@ -330,6 +330,17 @@ spec:
               value: {{ .Values.vaultwarden.push.identityUri | quote }}
             {{- end }}
             {{- end }}{{/* Push */}}
+            {{- if eq .Values.vaultwarden.metrics.enabled true }}
+            - name: ENABLE_METRICS
+              value: {{ .Values.vaultwarden.metrics.enabled | quote }}
+            {{- if or .Values.vaultwarden.metrics.existingSecret .Values.vaultwarden.metrics.token }}
+            - name: METRICS_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.vaultwarden.metrics.existingSecret | default (include "vaultwarden.fullname" .) }}
+                  key: metrics-token
+            {{- end }}
+            {{- end }}{{/* Metrics */}}
           ports:
             - name: http
               containerPort: 8080

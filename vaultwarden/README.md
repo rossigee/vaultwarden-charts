@@ -118,6 +118,10 @@ vaultwarden.push.installationKey | Installation Key from Bitwarden | Text | Empt
 vaultwarden.push.relayUri | Relay URI, should not need to change | URL | https://push.bitwarden.com
 vaultwarden.push.identityUri | Identity URI, should not need to change | URL | https://push.bitwarden.com
 vaultwarden.push.existingSecret | Use existing secret for Push notifications. Keys are 'push-id' and 'push-key' | Secret name | Not defined
+|||
+vaultwarden.metrics.enabled | Enable Prometheus metrics endpoint. [More Information](https://github.com/dani-garcia/vaultwarden/blob/main/METRICS.md) | true / false | false
+vaultwarden.metrics.token | Optional token to secure the /metrics endpoint. If not set, endpoint is public when enabled | Text | Not defined
+vaultwarden.metrics.existingSecret | Use existing secret for metrics token. Key is 'metrics-token' | Secret name | Not defined
 
 ## **Network**
 
@@ -141,6 +145,16 @@ ingressRoute.host | Ingress route hostname **required** | Hostname | Empty
 ingressRoute.middlewares | Enable middlewares | Map | Empty
 ingressRoute.entrypoints | List of Traefik endpoints | Array of Text | \[websecure\]
 ingressRoute.tls | Ingress route TLS options | Map | Empty
+|||
+serviceMonitor.enabled | Enable Prometheus ServiceMonitor for metrics collection | true / false | false
+serviceMonitor.namespace | ServiceMonitor namespace. If not set, release namespace is used | Text | Empty
+serviceMonitor.annotations | ServiceMonitor annotations | Map | Empty
+serviceMonitor.labels | ServiceMonitor labels | Map | Empty
+serviceMonitor.interval | ServiceMonitor scrape interval | Duration | 30s
+serviceMonitor.scrapeTimeout | ServiceMonitor scrape timeout | Duration | 10s
+serviceMonitor.metricRelabelings | ServiceMonitor metric relabelings | Array | Empty
+serviceMonitor.relabelings | ServiceMonitor relabelings | Array | Empty
+serviceMonitor.targetLabels | ServiceMonitor target labels | Array | Empty
 
 ## **Storage**
 

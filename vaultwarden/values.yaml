@@ -179,6 +179,15 @@ vaultwarden:
     ## Use existing secret for Push notifications. Keys are 'push-id' and 'push-key'.
     #existingSecret:
 
+  # Metrics configuration. https://github.com/dani-garcia/vaultwarden/blob/main/METRICS.md
+  metrics:
+    # Enable Prometheus metrics endpoint at /metrics
+    enabled: false
+    ## Optional token to secure the /metrics endpoint. If not set, endpoint is public when enabled.
+    #token:
+    ## Use existing secret for metrics token. Key is 'metrics-token'.
+    #existingSecret:
+
 service:
   type: ClusterIP
   httpPort: 80
@@ -216,6 +225,26 @@ ingressRoute:
   #    namespace: default
   tls: {}
     #certResolver: letsencrypt
+
+# Prometheus ServiceMonitor for metrics collection
+serviceMonitor:
+  enabled: false
+  ## ServiceMonitor namespace. If not set, release namespace is used
+  # namespace: monitoring
+  ## ServiceMonitor annotations
+  annotations: {}
+  ## ServiceMonitor labels
+  labels: {}
+  ## ServiceMonitor scrape interval
+  interval: 30s
+  ## ServiceMonitor scrape timeout
+  scrapeTimeout: 10s
+  ## ServiceMonitor metric relabelings
+  metricRelabelings: []
+  ## ServiceMonitor relabelings
+  relabelings: []
+  ## ServiceMonitor target labels
+  targetLabels: []
 
 persistence:
   enabled: false
